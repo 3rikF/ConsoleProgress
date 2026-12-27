@@ -7,10 +7,10 @@
 
 		<IsPackable>true</IsPackable>
 		<PackageId>ErikForwerk.ConsoleTools.ProgressBar</PackageId>
-		<Version>1.0.3</Version>
+		<Version>1.1.0</Version>
 		<Authors>Erik Forwerk</Authors>
 		<Company>-</Company>
-		<Description>This package provides functions to easily and conveniently display a progress bar in a C# console window when iterating over an enumeration. </Description>
+		<Description>This package provides functions to easily and conveniently display a progress bar in a C# console window when iterating over an enumeration.</Description>
 		<RepositoryUrl>https://github.com/3rikF/ConsoleProgress</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
 		<PackageTags>Console;Progress;Bar;ProgressBar</PackageTags>
