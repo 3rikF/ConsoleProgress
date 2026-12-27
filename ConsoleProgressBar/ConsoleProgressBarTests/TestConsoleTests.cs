@@ -76,11 +76,11 @@ public sealed class NonInteractiveConsoleTests
 
 		try
 		{
-			//--- ACT -------------------------------------------------------------
+			//--- ACT ---------------------------------------------------------
 			sut.OutputEncoding		= expectedEncoding;
 			Encoding actualEncoding = sut.OutputEncoding;
 
-			//--- ASSERT ----------------------------------------------------------
+			//--- ASSERT ------------------------------------------------------
 			Assert.Equal(expectedEncoding,	actualEncoding);
 			Assert.Equal(expectedEncoding,	Console.OutputEncoding);
 		}
@@ -101,10 +101,10 @@ public sealed class NonInteractiveConsoleTests
 		ConsoleReal sut						= ConsoleReal.CreateNonInteractive();
 		Assert.NotEqual(testColor, originalConsoleColor);   //--- test would be pointless, if the colors are equal to begin with ---
 
-		//--- ACT ------------------------------------------------------------
+		//--- ACT -------------------------------------------------------------
 		sut.ForegroundColor = testColor;
 
-		//--- ASSERT ---------------------------------------------------------
+		//--- ASSERT ----------------------------------------------------------
 		Assert.Equal(originalConsoleColor, sut.ForegroundColor);
 
 		//--- will not change the actual console color ---
@@ -122,10 +122,10 @@ public sealed class NonInteractiveConsoleTests
 		ConsoleReal sut						= ConsoleReal.CreateNonInteractive();
 		Assert.NotEqual(testColor, originalConsoleColor);   //--- test would be pointless, if the colors are equal to begin with ---
 
-		//--- ACT ---------------------------------------------------------
+		//--- ACT -------------------------------------------------------------
 		sut.BackgroundColor = testColor;
 
-		//--- ASSERT ------------------------------------------------------
+		//--- ASSERT ----------------------------------------------------------
 		Assert.Equal(originalConsoleColor,	sut.BackgroundColor);
 
 		//--- will not change the actual console color ---
@@ -226,10 +226,10 @@ public sealed class NonInteractiveConsoleTests
 		{
 			Console.SetOut(consoleOutput);
 
-			//--- ACT -------------------------------------------------------------
+			//--- ACT ---------------------------------------------------------
 			sut.Write(TEST_TEXT);
 
-			//--- ASSERT ----------------------------------------------------------
+			//--- ASSERT ------------------------------------------------------
 			string actualOutput = consoleOutput.ToString();
 			Assert.Equal(TEST_TEXT, actualOutput);
 		}
@@ -254,10 +254,10 @@ public sealed class NonInteractiveConsoleTests
 		{
 			Console.SetOut(consoleOutput);
 
-			//--- ACT -------------------------------------------------------------
+			//--- ACT ---------------------------------------------------------
 			sut.Write(TEST_CHAR);
 
-			//--- ASSERT ----------------------------------------------------------
+			//--- ASSERT ------------------------------------------------------
 			string actualOutput = consoleOutput.ToString();
 			Assert.Equal(EXPECTED_TEXT, actualOutput);
 		}
@@ -281,10 +281,10 @@ public sealed class NonInteractiveConsoleTests
 		{
 			Console.SetOut(consoleOutput);
 
-			//--- ACT -------------------------------------------------------------
+			//--- ACT ---------------------------------------------------------
 			sut.WriteLine();
 
-			//--- ASSERT ----------------------------------------------------------
+			//--- ASSERT ------------------------------------------------------
 			string actualOutput = consoleOutput.ToString();
 			Assert.Equal(expectedText, actualOutput);
 		}
