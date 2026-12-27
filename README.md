@@ -103,4 +103,4 @@ This will prevent the progress bar from trying to count the elements itself whic
 
 For debugging it might be useful to cancel the iteration after a certain number of elements. This can be done by providing the maximum number of elements with `.CancelAfter(…)` extension method.
 
-For testing purposes, there is the extension method `.WithDebugMode()` which will prevent the progress bar from trying to read the window size and cursor positions which might not work in the testing environment.
+The library detects whether the console output is interactive. Interactive consoles support cursor and color updates for a live progress bar. When output is redirected or used by a non-interactive environment, the progress bar falls back to safe output behavior without cursor or color operations.
