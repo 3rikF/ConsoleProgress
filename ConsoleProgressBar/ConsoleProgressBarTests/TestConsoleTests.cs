@@ -105,10 +105,10 @@ public sealed class NonInteractiveConsoleTests
 		sut.ForegroundColor = testColor;
 
 		//--- ASSERT ----------------------------------------------------------
-		Assert.Equal(originalConsoleColor, sut.ForegroundColor);
+		Assert.Equal(ConsoleColor.Gray, sut.ForegroundColor);
 
 		//--- will not change the actual console color ---
-		// windows returns gray, Linux returns -1
+		// its value is platform-dependent in non-interactive processes
 		Assert.Equal(originalConsoleColor,	Console.ForegroundColor);
 	}
 
@@ -126,7 +126,7 @@ public sealed class NonInteractiveConsoleTests
 		sut.BackgroundColor = testColor;
 
 		//--- ASSERT ----------------------------------------------------------
-		Assert.Equal(originalConsoleColor,	sut.BackgroundColor);
+		Assert.Equal(ConsoleColor.Black,	sut.BackgroundColor);
 
 		//--- will not change the actual console color ---
 		Assert.Equal(originalConsoleColor,	Console.BackgroundColor);
