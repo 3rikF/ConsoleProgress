@@ -52,8 +52,7 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 		byte[] testData = GetRandomBytes(1000);
 
 		ProgressProxy<byte> sut = testData
-			.ConsoleProgress()
-			.WithTestMode();
+			.ConsoleProgress();
 
 		//--- Act and Assert --------------------------------------------------
 		int iTestData = 0;
@@ -89,8 +88,7 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 
 		ProgressProxy<byte> sut = mockEnumerable.Object
 			.ConsoleProgress()
-			.WithPreCount(PRECOUNT)
-			.WithTestMode();
+			.WithPreCount(PRECOUNT);
 
 		//--- Act -------------------------------------------------------------
 		Assert.Equal(PRECOUNT, sut.TotalSteps);
@@ -140,8 +138,7 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 		//--- create the progress bar, canceling after [MAX_ITERATIONS] iterations ---
 		ProgressProxy<byte> sut = mockEnumerable.Object
 			.ConsoleProgress()
-			.CancelAfter(MAX_ITERATIONS)
-			.WithTestMode();
+			.CancelAfter(MAX_ITERATIONS);
 
 		//--- Act -------------------------------------------------------------
 		int iIterationCounter = 0;
@@ -192,8 +189,7 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 		ProgressProxy<byte> sut = mockEnumerable.Object
 			.ConsoleProgress()
 			.WithPreCount(PRECOUNT)
-			.CancelAfter(MAX_ITERATIONS)
-			.WithTestMode();
+			.CancelAfter(MAX_ITERATIONS);
 
 		//--- Act -------------------------------------------------------------
 		int iIterationCounter = 0;
@@ -230,8 +226,7 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 		byte[] testData						= GetRandomBytes(NUM_ITEMS);
 
 		ConsoleProgressHandler<byte> sut = (ConsoleProgressHandler<byte>)testData
-			.ConsoleProgress(EXPECTED_ACTION_TEXT, EXPECTED_ITEM_TEXT)
-			.WithTestMode();
+			.ConsoleProgress(EXPECTED_ACTION_TEXT, EXPECTED_ITEM_TEXT);
 
 		using ConsoleInterceptor ci = new();
 
@@ -282,8 +277,7 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 
 		ConsoleProgressHandler<byte> sut = (ConsoleProgressHandler<byte>)testData
 			.ConsoleProgress()
-			.WithMaxBarLength(MAX_BAR_LENGTH)
-			.WithTestMode();
+			.WithMaxBarLength(MAX_BAR_LENGTH);
 
 		char barChar = sut.Style.CharDone;
 
@@ -309,8 +303,7 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 
 		//--- Act ---------------------------------------------------------
 		ConsoleProgressHandler<byte> sut = (ConsoleProgressHandler<byte>)testData
-			.ConsoleProgress()
-			.WithTestMode();
+			.ConsoleProgress();
 
 		//--- Assert ------------------------------------------------------
 		Assert.Equal(ConsoleProgressColors.Default.ActiveBar,	sut.Colors.ActiveBar);
@@ -330,8 +323,7 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 		//--- Act ---------------------------------------------------------
 		ConsoleProgressHandler<byte> sut = (ConsoleProgressHandler<byte>)testData
 			.ConsoleProgress()
-			.WithColor(ACTIVE_BAR_COLOR)
-			.WithTestMode();
+			.WithColor(ACTIVE_BAR_COLOR);
 
 		//--- Assert ------------------------------------------------------
 		Assert.Equal(ACTIVE_BAR_COLOR, sut.Colors.ActiveBar);
@@ -353,8 +345,7 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 		//--- Act ---------------------------------------------------------
 		ConsoleProgressHandler<byte> sut = (ConsoleProgressHandler<byte>)testData
 			.ConsoleProgress()
-			.WithColor(ACTIVE_BAR_COLOR, FRACTION_BAR_COLOR)
-			.WithTestMode();
+			.WithColor(ACTIVE_BAR_COLOR, FRACTION_BAR_COLOR);
 
 		//--- Assert ------------------------------------------------------
 		Assert.Equal(ACTIVE_BAR_COLOR, sut.Colors.ActiveBar);
@@ -377,8 +368,7 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 		//--- Act ---------------------------------------------------------
 		ConsoleProgressHandler<byte> sut = (ConsoleProgressHandler<byte>)testData
 			.ConsoleProgress()
-			.WithColor(ACTIVE_BAR_COLOR, FRACTION_BAR_COLOR, INACTIVE_BAR_COLOR)
-			.WithTestMode();
+			.WithColor(ACTIVE_BAR_COLOR, FRACTION_BAR_COLOR, INACTIVE_BAR_COLOR);
 
 		//--- Assert ------------------------------------------------------
 		Assert.Equal(ACTIVE_BAR_COLOR,		sut.Colors.ActiveBar);
@@ -398,8 +388,7 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 		//--- Act ---------------------------------------------------------
 		ConsoleProgressHandler<byte> sut = (ConsoleProgressHandler<byte>)testData
 			.ConsoleProgress()
-			.WithBgColor(BACKGROUND_BAR_COLOR)
-			.WithTestMode();
+			.WithBgColor(BACKGROUND_BAR_COLOR);
 
 		//--- Assert ------------------------------------------------------
 		Assert.Equal(ConsoleProgressColors.Default.ActiveBar,	sut.Colors.ActiveBar);
@@ -439,8 +428,7 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 		//--- Act ---------------------------------------------------------
 		ConsoleProgressHandler<byte> sut = (ConsoleProgressHandler<byte>)testData
 			.ConsoleProgress()
-			.WithColors(expectedColors)
-			.WithTestMode();
+			.WithColors(expectedColors);
 
 		//--- Assert ------------------------------------------------------
 		Assert.Equal(expectedColors.ActiveBar,		sut.Colors.ActiveBar);
@@ -460,8 +448,7 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 		//--- Act ---------------------------------------------------------
 		ConsoleProgressHandler<byte> sut = (ConsoleProgressHandler<byte>)testData
 			.ConsoleProgress()
-			.WithStyle(EXPECTED_STYLE)
-			.WithTestMode();
+			.WithStyle(EXPECTED_STYLE);
 
 		//--- Assert ------------------------------------------------------
 		Assert.Equal(EXPECTED_STYLE.ShowFrame,				sut.Style.ShowFrame);
@@ -490,8 +477,7 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 
 		ConsoleProgressHandler<byte> sut = (ConsoleProgressHandler<byte>)testData
 			.ConsoleProgress()
-			.WithNewLine()
-			.WithTestMode();
+			.WithNewLine();
 
 		foreach (int _ in sut)
 		{ }
@@ -514,8 +500,7 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 		using ConsoleInterceptor ci = new();
 
 		ConsoleProgressHandler<byte> sut = (ConsoleProgressHandler<byte>)testData
-			.ConsoleProgress()
-			.WithTestMode();
+			.ConsoleProgress();
 
 		foreach (int _ in sut)
 		{ }
@@ -539,19 +524,18 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 		//--- ARRANGE ---------------------------------------------------------
 		ProgressProxy<byte> progressProxy	= Array
 			.Empty<byte>()
-			.ConsoleProgress()
-			.WithTestMode();
+			.ConsoleProgress();
 
-		ConsoleProgressHandler<byte> uut	= Assert.IsType<ConsoleProgressHandler<byte>>(progressProxy);
+		ConsoleProgressHandler<byte> sut	= Assert.IsType<ConsoleProgressHandler<byte>>(progressProxy);
 
 		using ConsoleInterceptor ci			= new();
 
 		//--- ACT -------------------------------------------------------------
 
-		Assert.Empty(uut);
+		Assert.Empty(sut);
 
 		//--- ASSERT ----------------------------------------------------------
-		Assert.Equal(0, uut.TotalSteps);				// TotalSteps should be at least 1, even for empty collections
+		Assert.Equal(0, sut.TotalSteps);				// TotalSteps should be at least 1, even for empty collections
 
 		//TODO: this assert currently fails under Linux
 		//Assert.Contains("[0/0, 0 %]", ci.Output);		// Should show 100% at the end
@@ -569,8 +553,7 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 
 		ConsoleProgressHandler<int> sut = (ConsoleProgressHandler<int>)emptyList
 			.ConsoleProgress()
-			.WithNewLine()
-			.WithTestMode();
+			.WithNewLine();
 
 		using ConsoleInterceptor ci = new();
 
@@ -609,6 +592,7 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 		const int MOCK_COUNT			= 10;		//--- cancel after 5 iterations ---
 		int actuallEnumerationCalls		= 0;
 
+		[ExcludeFromCodeCoverage(Justification = "Will be cancelled and thus can never cover the last line")]
 		IEnumerable<int> fnFooBar()
 		{
 			for(int i=0; i<MOCK_COUNT; i++)
@@ -618,19 +602,18 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 		ProgressProxy<int> blah			= fnFooBar()
 			.AsQueryable()
 			.ConsoleProgress()
-			.WithTestMode()
 			.WithPreCount(MOCK_COUNT)
 			.CancelAfter(CANCEL_AFTER);
 
-		ConsoleProgressHandler<int> uut	= Assert.IsType<ConsoleProgressHandler<int>>(blah);
+		ConsoleProgressHandler<int> sut	= Assert.IsType<ConsoleProgressHandler<int>>(blah);
 
 		using ConsoleInterceptor ci		= new();
 
 		//--- ACT -------------------------------------------------------------
-		int actualCount = uut.Count();
+		int actualCount = sut.Count();
 
 		//--- ASSERT ----------------------------------------------------------
-		Assert.Equal(CANCEL_AFTER,	uut.CancelAfter);
+		Assert.Equal(CANCEL_AFTER,	sut.CancelAfter);
 
 		Assert.Equal(CANCEL_AFTER,	actuallEnumerationCalls);
 		Assert.Equal(CANCEL_AFTER,	actualCount);
@@ -644,6 +627,7 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 		const int MOCK_COUNT				= 10;		//--- cancel after 5 iterations ---
 		int actuallEnumerationCalls			= 0;
 
+		[ExcludeFromCodeCoverage(Justification = "Will be cancelled and thus can never cover the last line")]
 		IEnumerable<int> fnFooBar()
 		{
 			for(int i=0; i<MOCK_COUNT; i++)
@@ -652,18 +636,17 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 
 		ProgressProxy<int> progressProxy	= fnFooBar()
 			.ConsoleProgress()
-			.WithTestMode()
 			.WithPreCount(MOCK_COUNT)
 			.CancelAfter(CANCEL_AFTER);
 
-		ConsoleProgressHandler<int> uut	= Assert.IsType<ConsoleProgressHandler<int>>(progressProxy);
+		ConsoleProgressHandler<int> sut	= Assert.IsType<ConsoleProgressHandler<int>>(progressProxy);
 		using ConsoleInterceptor ci		= new();
 
 		//--- ACT -------------------------------------------------------------
-		int actualCount = uut.Count();
+		int actualCount = sut.Count();
 
 		//--- ASSERT ----------------------------------------------------------
-		Assert.Equal(CANCEL_AFTER,	uut.CancelAfter);
+		Assert.Equal(CANCEL_AFTER,	sut.CancelAfter);
 
 		Assert.Equal(CANCEL_AFTER,	actuallEnumerationCalls);
 		Assert.Equal(CANCEL_AFTER,	actualCount);
@@ -679,13 +662,11 @@ public sealed class ConsoleProgressHandlerTests(ITestOutputHelper toh)
 	{
 		//--- Arrange ---------------------------------------------------------
 		byte[] testData				= [10, 20, 30];
-		ProgressProxy<byte> uut		= testData
-			.ConsoleProgress()
-			.WithTestMode();
+		ProgressProxy<byte> sut		= testData.ConsoleProgress();
 
 		//--- Act ------------------------------------------------------------
-		IEnumerator<byte> genericEnumerator = uut.GetEnumerator();
-		IEnumerator nonGenericEnumerator = ((IEnumerable)uut).GetEnumerator();
+		IEnumerator<byte> genericEnumerator = sut.GetEnumerator();
+		IEnumerator nonGenericEnumerator = ((IEnumerable)sut).GetEnumerator();
 
 		List<byte> genericList		= [];
 		while (genericEnumerator.MoveNext())

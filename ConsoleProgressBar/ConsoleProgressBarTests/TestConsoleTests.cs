@@ -7,21 +7,78 @@ using ConsoleProgressBar;
 namespace ConsoleProgressBarTests;
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
-public sealed class TestConsoleTests
+public sealed class NonInteractiveConsoleTests
 {
+
+	[Fact]
+	public void ConsoleReal_RedirectedMode_UsesSafeFallbacks()
+	{
+		//--- ARRANGE ---------------------------------------------------------
+		ConsoleReal sut = ConsoleReal.CreateNonInteractive();
+
+		//--- ASSERT ----------------------------------------------------------
+		Assert.False(sut.IsInteractive);
+		Assert.Equal(80,					sut.WindowWidth);
+		Assert.Equal(0,						sut.CursorLeft);
+		Assert.Equal(0,						sut.CursorTop);
+		Assert.Equal(ConsoleColor.Gray,		sut.ForegroundColor);
+		Assert.Equal(ConsoleColor.Black,	sut.BackgroundColor);
+
+		Exception? exception = Record.Exception(() =>
+		{
+			sut.CursorLeft		= 42;
+			sut.CursorTop		= 24;
+			sut.CursorVisible	= false;
+			sut.ForegroundColor	= ConsoleColor.Magenta;
+			sut.BackgroundColor	= ConsoleColor.DarkCyan;
+			sut.SetCursorPosition(10, 20);
+		});
+
+		Assert.Null(exception);
+		Assert.Equal(0,						sut.CursorLeft);
+		Assert.Equal(0,						sut.CursorTop);
+	}
+
+	[Fact]
+	public void ConsoleReal_RedirectedMode_WriteMethodsStillForwardOutput()
+	{
+		//--- ARRANGE ---------------------------------------------------------
+		ConsoleReal sut				= ConsoleReal.CreateNonInteractive();
+		StringWriter consoleOutput	= new();
+		TextWriter originalOutput	= Console.Out;
+
+		try
+		{
+			Console.SetOut(consoleOutput);
+
+			//--- ACT ---------------------------------------------------------
+			sut.Write('X');
+			sut.Write("Test");
+			sut.WriteLine();
+			sut.WriteLine("Line");
+
+			//--- ASSERT ------------------------------------------------------
+			Assert.Equal("XTest" + Environment.NewLine + "Line" + Environment.NewLine, consoleOutput.ToString());
+		}
+		finally
+		{
+			Console.SetOut(originalOutput);
+		}
+	}
+
 	[Fact]
 	public void OutputEncoding_GetSet_ForwardsToConsole()
 	{
 		//--- ARRANGE ---------------------------------------------------------
-		ConsoleTest uut				= new();
+		ConsoleReal sut				= ConsoleReal.CreateNonInteractive();
 		Encoding originalEncoding	= Console.OutputEncoding;
 		Encoding expectedEncoding	= Encoding.UTF8;
 
 		try
 		{
 			//--- ACT -------------------------------------------------------------
-			uut.OutputEncoding		= expectedEncoding;
-			Encoding actualEncoding = uut.OutputEncoding;
+			sut.OutputEncoding		= expectedEncoding;
+			Encoding actualEncoding = sut.OutputEncoding;
 
 			//--- ASSERT ----------------------------------------------------------
 			Assert.Equal(expectedEncoding,	actualEncoding);
@@ -35,18 +92,20 @@ public sealed class TestConsoleTests
 	}
 
 	[Fact]
-	public void ForegroundColor_GetSet_ForwardsToConsole()
+	public void ForegroundColor_GetSet_IgnoresSetter()
 	{
 		//--- ARRANGE ---------------------------------------------------------
-		ConsoleTest uut						= new();
-		const ConsoleColor EXPECTED_COLOR	= ConsoleColor.Magenta;
+		ConsoleColor testColor				= ConsoleColor.Magenta;
 		ConsoleColor originalConsoleColor	= Console.ForegroundColor;
 
+		ConsoleReal sut						= ConsoleReal.CreateNonInteractive();
+		Assert.NotEqual(testColor, originalConsoleColor);   //--- test would be pointless, if the colors are equal to begin with ---
+
 		//--- ACT ------------------------------------------------------------
-		uut.ForegroundColor					= EXPECTED_COLOR;
+		sut.ForegroundColor = testColor;
 
 		//--- ASSERT ---------------------------------------------------------
-		Assert.Equal(EXPECTED_COLOR, uut.ForegroundColor);
+		Assert.Equal(originalConsoleColor, sut.ForegroundColor);
 
 		//--- will not change the actual console color ---
 		// windows returns gray, Linux returns -1
@@ -54,18 +113,20 @@ public sealed class TestConsoleTests
 	}
 
 	[Fact]
-	public void BackgroundColor_GetSet_ForwardsToConsole()
+	public void BackgroundColor_GetSet_IgnoresSetter()
 	{
 		//--- ARRANGE ---------------------------------------------------------
-		ConsoleTest uut						= new();
-		ConsoleColor expectedColor			= ConsoleColor.DarkCyan;
+		ConsoleColor testColor				= ConsoleColor.DarkCyan;
 		ConsoleColor originalConsoleColor	= Console.BackgroundColor;
 
+		ConsoleReal sut						= ConsoleReal.CreateNonInteractive();
+		Assert.NotEqual(testColor, originalConsoleColor);   //--- test would be pointless, if the colors are equal to begin with ---
+
 		//--- ACT ---------------------------------------------------------
-		uut.BackgroundColor = expectedColor;
+		sut.BackgroundColor = testColor;
 
 		//--- ASSERT ------------------------------------------------------
-		Assert.Equal(expectedColor,	uut.BackgroundColor);
+		Assert.Equal(originalConsoleColor,	sut.BackgroundColor);
 
 		//--- will not change the actual console color ---
 		Assert.Equal(originalConsoleColor,	Console.BackgroundColor);
@@ -75,59 +136,65 @@ public sealed class TestConsoleTests
 	public void WindowWidth_Get_ReturnsDebugConsoleWidth()
 	{
 		//--- ARRANGE ---------------------------------------------------------
-		ConsoleTest uut		= new();
-		int expectedWidth	= ConsoleTest.DEBUG_CONSOLE_WIDTH;
+		ConsoleReal sut		= ConsoleReal.CreateNonInteractive();
+		int expectedWidth	= ConsoleReal.DEFAULT_NON_INTERACTIVE_WIDTH;
 
 		//--- ACT -------------------------------------------------------------
-		int actualWidth		= uut.WindowWidth;
+		int actualWidth		= sut.WindowWidth;
 
 		//--- ASSERT ----------------------------------------------------------
 		Assert.Equal(expectedWidth, actualWidth);
 	}
 
 	[Fact]
-	public void CursorLeft_GetSet_RetainsValue()
+	public void CursorLeft_GetSet_IgnoresSetter()
 	{
 		//--- ARRANGE ---------------------------------------------------------
-		ConsoleTest uut			= new();
-		int expectedPosition	= 42;
+		const int TEST_POSITION		= 42;
+		const int EXPECTED_POSITION	= 0;
+
+		ConsoleReal sut				= ConsoleReal.CreateNonInteractive();
+		Assert.NotEqual(TEST_POSITION, sut.CursorLeft);		//--- test would be pointless, if the positions are equal to begin with ---
 
 		//--- ACT -------------------------------------------------------------
-		uut.CursorLeft = expectedPosition;
+		sut.CursorLeft = TEST_POSITION;
 
 		//--- ASSERT ----------------------------------------------------------
-		int actualPosition = uut.CursorLeft;
-		Assert.Equal(expectedPosition, actualPosition);
+		int actualPosition = sut.CursorLeft;
+		Assert.Equal(EXPECTED_POSITION, actualPosition);
 	}
 
 	[Fact]
 	public void CursorTop_GetSet_RetainsValue()
 	{
 		//--- ARRANGE ---------------------------------------------------------
-		ConsoleTest uut			= new();
-		int expectedPosition	= 24;
+		const int TEST_POSITION		= 24;
+		const int EXPECTED_POSITION	= 0;
+
+		ConsoleReal sut			= ConsoleReal.CreateNonInteractive();
+		Assert.NotEqual(TEST_POSITION, EXPECTED_POSITION);		//--- test would be pointless, if the positions are equal to begin with ---
 
 		//--- ACT -------------------------------------------------------------
-		uut.CursorTop = expectedPosition;
+		sut.CursorTop = TEST_POSITION;
 
 		//--- ASSERT ----------------------------------------------------------
-		int actualPosition = uut.CursorTop;
-		Assert.Equal(expectedPosition, actualPosition);
+		int actualPosition = sut.CursorTop;
+		Assert.Equal(EXPECTED_POSITION, actualPosition);
 	}
 
 	[Fact]
 	public void CursorVisible_Set_DoesNotThrowException()
 	{
 		//--- ARRANGE ---------------------------------------------------------
-		ConsoleTest uut = new();
+		ConsoleReal sut = ConsoleReal.CreateNonInteractive();
 		Exception? exception;
 
 		//--- ACT & ASSERT ----------------------------------------------------
 		// The setter doesn't do anything but should not throw an exception
-		exception = Record.Exception(() => uut.CursorVisible = false);
+		exception = Record.Exception(() => sut.CursorVisible = false);
 		Assert.Null(exception);
 
-		exception = Record.Exception(() => uut.CursorVisible = true);
+		exception = Record.Exception(() => sut.CursorVisible = true);
 		Assert.Null(exception);
 	}
 
@@ -135,12 +202,12 @@ public sealed class TestConsoleTests
 	public void SetCursorPosition_DoesNotThrowException()
 	{
 		//--- ARRANGE ---------------------------------------------------------
-		ConsoleTest uut = new();
+		ConsoleReal sut = ConsoleReal.CreateNonInteractive();
 
 		//--- ACT -------------------------------------------------------------
 		// Method doesn't do anything but should not throw an exception
 		Exception? exception = Record.Exception(
-			() => uut.SetCursorPosition(10, 20));
+			() => sut.SetCursorPosition(10, 20));
 
 		//--- ASSERT ----------------------------------------------------------
 		Assert.Null(exception);
@@ -150,7 +217,7 @@ public sealed class TestConsoleTests
 	public void Write_String_ForwardsToConsole()
 	{
 		//--- ARRANGE ---------------------------------------------------------
-		ConsoleTest uut				= new();
+		ConsoleReal sut				= ConsoleReal.CreateNonInteractive();
 		const string TEST_TEXT		= "Test string";
 		StringWriter consoleOutput	= new();
 		TextWriter originalOutput	= Console.Out;
@@ -160,7 +227,7 @@ public sealed class TestConsoleTests
 			Console.SetOut(consoleOutput);
 
 			//--- ACT -------------------------------------------------------------
-			uut.Write(TEST_TEXT);
+			sut.Write(TEST_TEXT);
 
 			//--- ASSERT ----------------------------------------------------------
 			string actualOutput = consoleOutput.ToString();
@@ -177,7 +244,7 @@ public sealed class TestConsoleTests
 	public void Write_Char_ForwardsToConsole()
 	{
 		//--- ARRANGE ---------------------------------------------------------
-		ConsoleTest uut				= new();
+		ConsoleReal sut				= ConsoleReal.CreateNonInteractive();
 		const char TEST_CHAR		= 'X';
 		const string EXPECTED_TEXT	= "X";
 		StringWriter consoleOutput	= new();
@@ -188,7 +255,7 @@ public sealed class TestConsoleTests
 			Console.SetOut(consoleOutput);
 
 			//--- ACT -------------------------------------------------------------
-			uut.Write(TEST_CHAR);
+			sut.Write(TEST_CHAR);
 
 			//--- ASSERT ----------------------------------------------------------
 			string actualOutput = consoleOutput.ToString();
@@ -205,7 +272,7 @@ public sealed class TestConsoleTests
 	public void WriteLine_Empty_ForwardsToConsole()
 	{
 		//--- ARRANGE ---------------------------------------------------------
-		ConsoleTest uut				= new();
+		ConsoleReal sut				= ConsoleReal.CreateNonInteractive();
 		string expectedText			= Environment.NewLine;
 		StringWriter consoleOutput	= new();
 		TextWriter originalOutput	= Console.Out;
@@ -215,35 +282,7 @@ public sealed class TestConsoleTests
 			Console.SetOut(consoleOutput);
 
 			//--- ACT -------------------------------------------------------------
-			uut.WriteLine();
-
-			//--- ASSERT ----------------------------------------------------------
-			string actualOutput = consoleOutput.ToString();
-			Assert.Equal(expectedText, actualOutput);
-		}
-		finally
-		{
-			// Restore original output
-			Console.SetOut(originalOutput);
-		}
-	}
-
-	[Fact]
-	public void WriteLine_String_ForwardsToConsole()
-	{
-		//--- ARRANGE ---------------------------------------------------------
-		const string TEST_TEXT		= "Test string";
-		string expectedText			= TEST_TEXT + Environment.NewLine;
-		ConsoleTest uut				= new();
-		StringWriter consoleOutput	= new();
-		TextWriter originalOutput	= Console.Out;
-
-		try
-		{
-			Console.SetOut(consoleOutput);
-
-			//--- ACT -------------------------------------------------------------
-			uut.WriteLine(TEST_TEXT);
+			sut.WriteLine();
 
 			//--- ASSERT ----------------------------------------------------------
 			string actualOutput = consoleOutput.ToString();
