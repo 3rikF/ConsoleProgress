@@ -11,19 +11,6 @@ public sealed class ProgressProxyExtensionsTests
 	//-----------------------------------------------------------------------------------------------------------------
 	#region Test Methods
 
-	//[Fact]
-	//public void WithDebugMode_ChangesConsoleToConsoleDebug()
-	//{
-	//	//--- ARRANGE ---------------------------------------------------------
-	//	byte[] testData			= [1, 2, 3, 4, 5];
-	//	ProgressProxy<byte> sut	= new ConsoleProgressHandler<byte>(testData);
-	//
-	//	//--- ACT -------------------------------------------------------------
-	//	sut = sut.WithTestMode();
-	//
-	//	//--- ASSERT ----------------------------------------------------------
-	//	_ = Assert.IsType<ConsoleTest>(sut.Console);
-	//}
 
 	[Fact]
 	public void DefaultConsoleIsConsoleReal()
