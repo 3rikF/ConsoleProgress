@@ -29,10 +29,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v6
       with:
         dotnet-version: '9.0.x'
 
@@ -52,10 +52,10 @@ jobs:
         CONFIGURATION: [Debug, Release]
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v6
       with:
         dotnet-version: '9.0.x'
 
@@ -73,10 +73,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '9.0.x'    # Match your project's version
 
@@ -88,7 +88,7 @@ jobs:
         run: dotnet stryker --output reports #--reporters html --reporters progress --thresholds high --concurrency 4 --log-level info
 
       - name: Upload Stryker HTML Report Folder
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: stryker-html-report
           path: |
@@ -103,16 +103,22 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v6
       with:
         dotnet-version: '9.0.x' # Use latest LTS, adjust if your project uses a different version
 
-    #- name: Restore dependencies
-    #  run: dotnet restore $SOLUTION_NAME
-
+    # Get a short-lived NuGet API key
+    - name: NuGet login (OIDC → temp API key)
+      uses: NuGet/login@v1
+      id: login
+      with:
+        # Recommended: use a secret like ${{ secrets.NUGET_USER }} for your nuget.org username (profile name), NOT your email address
+        # My five cents: The username is public, the GiHub-repo is linked in NuGet - this recommendation seems pointless.
+        user: ${{ secrets.NUGET_USER }}
+        
     - name: Print DotNet NuGet Version
       run: dotnet nuget --version
 
@@ -130,4 +136,4 @@ jobs:
       run: dotnet nuget config get all
 
     - name: Publish NuGet Package
-      run: dotnet nuget push ./artifacts/*.nupkg --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+      run: dotnet nuget push ./artifacts/*.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
