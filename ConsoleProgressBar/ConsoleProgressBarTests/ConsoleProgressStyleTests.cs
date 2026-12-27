@@ -21,7 +21,7 @@ public class ConsoleProgressStyleTests
 		char[] TEST_PROGRESSCHARFRACTIONS		= ['a', 'b', 'c'];
 
 		//--- ACT -------------------------------------------------------------
-		ConsoleProgressStyle uut = new(
+		ConsoleProgressStyle sut = new(
 			TEST_SHOWFRACTIONS,
 			TEST_SHOWFRAME,
 			TEST_FRAMELEFT,
@@ -33,14 +33,14 @@ public class ConsoleProgressStyleTests
 		);
 
 		//--- ASSERT ----------------------------------------------------------
-		Assert.Equal(TEST_SHOWFRACTIONS,			uut.ShowFractions);
-		Assert.Equal(TEST_SHOWFRAME,				uut.ShowFrame);
-		Assert.Equal(TEST_FRAMELEFT,				uut.FrameLeft);
-		Assert.Equal(TEST_FRAMERIGHT,				uut.FrameRight);
-		Assert.Equal(TEST_CHAREMPTY,				uut.CharEmpty);
-		Assert.Equal(TEST_CHARDONE,					uut.CharDone);
-		Assert.Equal(TEST_PROGRESSCHARFRACTIONS, 	uut.ProgressCharFractions);
-		Assert.Equal(TEST_NAME,						uut.Name);
+		Assert.Equal(TEST_SHOWFRACTIONS,			sut.ShowFractions);
+		Assert.Equal(TEST_SHOWFRAME,				sut.ShowFrame);
+		Assert.Equal(TEST_FRAMELEFT,				sut.FrameLeft);
+		Assert.Equal(TEST_FRAMERIGHT,				sut.FrameRight);
+		Assert.Equal(TEST_CHAREMPTY,				sut.CharEmpty);
+		Assert.Equal(TEST_CHARDONE,					sut.CharDone);
+		Assert.Equal(TEST_PROGRESSCHARFRACTIONS, 	sut.ProgressCharFractions);
+		Assert.Equal(TEST_NAME,						sut.Name);
 	}
 
 	[Fact]

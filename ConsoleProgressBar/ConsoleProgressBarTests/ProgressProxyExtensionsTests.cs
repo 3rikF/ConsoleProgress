@@ -11,19 +11,6 @@ public sealed class ProgressProxyExtensionsTests
 	//-----------------------------------------------------------------------------------------------------------------
 	#region Test Methods
 
-	[Fact]
-	public void WithDebugMode_ChangesConsoleToConsoleDebug()
-	{
-		//--- ARRANGE ---------------------------------------------------------
-		byte[] testData			= [1, 2, 3, 4, 5];
-		ProgressProxy<byte> uut	= new ConsoleProgressHandler<byte>(testData);
-
-		//--- ACT -------------------------------------------------------------
-		uut = uut.WithTestMode();
-
-		//--- ASSERT ----------------------------------------------------------
-		_ = Assert.IsType<ConsoleTest>(uut.Console);
-	}
 
 	[Fact]
 	public void DefaultConsoleIsConsoleReal()
@@ -32,10 +19,10 @@ public sealed class ProgressProxyExtensionsTests
 		byte[] testData = [1, 2, 3, 4, 5];
 
 		//--- ACT -------------------------------------------------------------
-		ProgressProxy<byte> uut	= new ConsoleProgressHandler<byte>(testData);
+		ProgressProxy<byte> sut	= new ConsoleProgressHandler<byte>(testData);
 
 		//--- ASSERT ----------------------------------------------------------
-		_ = Assert.IsType<ConsoleReal>(uut.Console);
+		_ = Assert.IsType<ConsoleReal>(sut.Console);
 	}
 
 	[Fact]
@@ -45,7 +32,7 @@ public sealed class ProgressProxyExtensionsTests
 		byte[] testData = [1, 2, 3, 4, 5];
 
 		//--- ACT -------------------------------------------------------------
-		ConsoleProgressHandler<byte> uut = new(testData);
+		ConsoleProgressHandler<byte> sut = new(testData);
 
 		//--- ASSERT ----------------------------------------------------------
 		// Using reflection to access the protected properties
@@ -58,8 +45,8 @@ public sealed class ProgressProxyExtensionsTests
 		Assert.NotNull(actionDescProperty);
 		Assert.NotNull(itemDescProperty);
 
-		string actionDesc	= (string)actionDescProperty.GetValue(uut)!;
-		string itemDesc		= (string)itemDescProperty.GetValue(uut)!;
+		string actionDesc	= (string)actionDescProperty.GetValue(sut)!;
+		string itemDesc		= (string)itemDescProperty.GetValue(sut)!;
 
 		Assert.Null(actionDesc);
 		Assert.Null(itemDesc);

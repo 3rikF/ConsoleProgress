@@ -12,6 +12,9 @@ public interface IConsole
 	Encoding OutputEncoding
 		{ get; set;}
 
+	//bool IsInteractive
+	//	{ get; }
+
 	int WindowWidth
 		{ get; /*set;*/ }
 

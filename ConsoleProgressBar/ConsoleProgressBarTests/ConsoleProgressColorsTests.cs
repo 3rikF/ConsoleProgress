@@ -19,13 +19,13 @@ public sealed class ConsoleProgressColorsTests
 		ConsoleColor activeBar = ConsoleColor.Blue;
 
 		//--- Act -------------------------------------------------------------
-		ConsoleProgressColors uut = new(activeBar) { Name = "Test" };
+		ConsoleProgressColors sut = new(activeBar) { Name = "Test" };
 
 		//--- Assert ----------------------------------------------------------
-		Assert.Equal(activeBar,											uut.ActiveBar);
-		Assert.Equal(activeBar,											uut.FractionBar);
-		Assert.Equal(ConsoleProgressColors.DEFAULT_COLOR_INACTIVE_BAR,	uut.InactiveBar);
-		Assert.Equal(ConsoleProgressColors.DEFAULT_COLOR_BACKGROUND,	uut.Background);
+		Assert.Equal(activeBar,											sut.ActiveBar);
+		Assert.Equal(activeBar,											sut.FractionBar);
+		Assert.Equal(ConsoleProgressColors.DEFAULT_COLOR_INACTIVE_BAR,	sut.InactiveBar);
+		Assert.Equal(ConsoleProgressColors.DEFAULT_COLOR_BACKGROUND,	sut.Background);
 	}
 
 	[Fact]
@@ -36,13 +36,13 @@ public sealed class ConsoleProgressColorsTests
 		ConsoleColor fractionBar	= ConsoleColor.Cyan;
 
 		//--- Act -------------------------------------------------------------
-		ConsoleProgressColors uut = new(activeBar, fractionBar) { Name = "Test" };
+		ConsoleProgressColors sut = new(activeBar, fractionBar) { Name = "Test" };
 
 		//--- Assert ----------------------------------------------------------
-		Assert.Equal(activeBar,											uut.ActiveBar);
-		Assert.Equal(fractionBar,										uut.FractionBar);
-		Assert.Equal(ConsoleProgressColors.DEFAULT_COLOR_INACTIVE_BAR,	uut.InactiveBar);
-		Assert.Equal(ConsoleProgressColors.DEFAULT_COLOR_BACKGROUND,	uut.Background);
+		Assert.Equal(activeBar,											sut.ActiveBar);
+		Assert.Equal(fractionBar,										sut.FractionBar);
+		Assert.Equal(ConsoleProgressColors.DEFAULT_COLOR_INACTIVE_BAR,	sut.InactiveBar);
+		Assert.Equal(ConsoleProgressColors.DEFAULT_COLOR_BACKGROUND,	sut.Background);
 	}
 
 	[Fact]
@@ -54,13 +54,13 @@ public sealed class ConsoleProgressColorsTests
 		ConsoleColor inactiveBar = ConsoleColor.DarkCyan;
 
 		//--- Act -------------------------------------------------------------
-		ConsoleProgressColors uut = new(activeBar, fractionBar, inactiveBar) { Name = "Test" };
+		ConsoleProgressColors sut = new(activeBar, fractionBar, inactiveBar) { Name = "Test" };
 
 		//--- Assert ----------------------------------------------------------
-		Assert.Equal(activeBar,											uut.ActiveBar);
-		Assert.Equal(fractionBar,										uut.FractionBar);
-		Assert.Equal(inactiveBar,										uut.InactiveBar);
-		Assert.Equal(ConsoleProgressColors.DEFAULT_COLOR_BACKGROUND,	uut.Background);
+		Assert.Equal(activeBar,											sut.ActiveBar);
+		Assert.Equal(fractionBar,										sut.FractionBar);
+		Assert.Equal(inactiveBar,										sut.InactiveBar);
+		Assert.Equal(ConsoleProgressColors.DEFAULT_COLOR_BACKGROUND,	sut.Background);
 	}
 
 	[Fact]
@@ -73,13 +73,13 @@ public sealed class ConsoleProgressColorsTests
 		ConsoleColor background		= ConsoleColor.Black;
 
 		//--- Act -------------------------------------------------------------
-		ConsoleProgressColors uut = new(activeBar, fractionBar, inactiveBar, background) { Name = "Test" };
+		ConsoleProgressColors sut = new(activeBar, fractionBar, inactiveBar, background) { Name = "Test" };
 
 		//--- Assert ----------------------------------------------------------
-		Assert.Equal(activeBar,		uut.ActiveBar);
-		Assert.Equal(fractionBar,	uut.FractionBar);
-		Assert.Equal(inactiveBar,	uut.InactiveBar);
-		Assert.Equal(background,	uut.Background);
+		Assert.Equal(activeBar,		sut.ActiveBar);
+		Assert.Equal(fractionBar,	sut.FractionBar);
+		Assert.Equal(inactiveBar,	sut.InactiveBar);
+		Assert.Equal(background,	sut.Background);
 	}
 
 	[Fact]
